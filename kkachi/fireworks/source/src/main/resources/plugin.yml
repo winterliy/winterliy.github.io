@@ -1,13 +1,13 @@
 name: Saehae
-version: 1.0.0
+version: 1.1.0
 main: winterliy.saehae.Saehae
 api-version: '26.3'
 description: 2027년 새해 드론쇼와 불꽃놀이
 website: https://winterliy.github.io/kkachi/fireworks/
 commands:
   saehae:
-    description: 바라보는 쪽 하늘에서 새해 불꽃놀이를 시작합니다.
-    usage: /saehae [stop]
+    description: 바라보는 쪽 하늘에서 드론쇼를 시작합니다.
+    usage: /saehae [stop|상영 이름]
     permission: saehae.use
 permissions:
   saehae.use:

@@ -1,12 +1,18 @@
 package winterliy.saehae;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.BufferedReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.concurrent.ThreadLocalRandom;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextColor;
@@ -42,13 +48,21 @@ public final class Saehae extends JavaPlugin {
         Color.fromRGB(0xF0712C), Color.fromRGB(0xFFFFFF), Color.fromRGB(0x8DD0F0), Color.fromRGB(0xFFD34D)
     };
 
+    /** Whatever is in the sky right now. */
+    interface Running { void finish(); }
+
     private record Pixel(double x, double y, Material block) {}
 
     private final List<List<Pixel>> shapes = new ArrayList<>();
-    private Show show;
+    private Running show;
 
     @Override
     public void onEnable() {
+        try {
+            Files.createDirectories(shows());
+        } catch (IOException e) {
+            getLogger().warning("shows: " + e.getMessage());
+        }
         try (var in = new BufferedReader(new InputStreamReader(getResource("shapes.txt"), StandardCharsets.UTF_8))) {
             List<String> rows = new ArrayList<>();
             for (String line; (line = in.readLine()) != null; ) {
@@ -101,7 +115,7 @@ public final class Saehae extends JavaPlugin {
             }
             return true;
         }
-        if (args.length != 0) return false;
+        if (args.length > 1) return false;
         if (show != null) {
             sender.sendMessage("이미 진행 중입니다. /saehae stop 으로 멈출 수 있습니다.");
             return true;
@@ -112,19 +126,91 @@ public final class Saehae extends JavaPlugin {
         } else {
             from = getServer().getWorlds().getFirst().getSpawnLocation();
         }
+        if (args.length == 1) return play(sender, from, args[0].toLowerCase(Locale.ROOT));
         if (from.getY() + ALTITUDE + 15 > from.getWorld().getMaxHeight()) {
             sender.sendMessage("너무 높은 곳입니다. 조금 내려가서 다시 해 주세요.");
             return true;
         }
-        show = new Show(from);
-        show.runTaskTimer(this, 0, 1);
+        Show started = new Show(from);
+        show = started;
+        started.runTaskTimer(this, 0, 1);
         sender.sendMessage(from.getWorld().isDayTime()
             ? "시작합니다. 밤에 더 잘 보입니다: /time set midnight"
             : "시작합니다. 앞쪽 하늘을 보세요.");
         return true;
     }
 
-    private final class Show extends BukkitRunnable {
+    private boolean play(CommandSender sender, Location from, String name) {
+        if (!name.matches("[a-z0-9_-]{1,40}")) {
+            sender.sendMessage("이름에는 영문 소문자, 숫자, -, _ 만 쓸 수 있습니다.");
+            return true;
+        }
+        Film film;
+        try (InputStream in = open(name)) {
+            if (in == null) {
+                sender.sendMessage("'" + name + "' 상영 파일이 없습니다. 영상을 convert.py로 바꿔 plugins/Saehae/shows/"
+                    + name + ".saehae 에 넣어 주세요.");
+                sender.sendMessage("방법: https://winterliy.github.io/kkachi/fireworks/#film");
+                return true;
+            }
+            film = Film.read(in);
+        } catch (IOException e) {
+            getLogger().warning(name + ".saehae: " + e.getMessage());
+            sender.sendMessage("'" + name + "' 상영 파일을 읽지 못했습니다. 다시 변환해 주세요.");
+            return true;
+        }
+        if (from.getY() + film.height() + 10 > from.getWorld().getMaxHeight()) {
+            sender.sendMessage("너무 높은 곳입니다. 조금 내려가서 다시 해 주세요.");
+            return true;
+        }
+        Screen screen = new Screen(from, film, name, () -> show = null);
+        show = screen;
+        screen.runTaskTimer(this, 0, 1);
+        sender.sendMessage("'" + name + "' 상영을 시작합니다. " + film.width() * film.height() + "대, "
+            + film.frames().length / film.fps() + "초. 앞쪽 하늘을 보세요.");
+        return true;
+    }
+
+    /** A file in the shows folder wins over the one built into the jar. */
+    private InputStream open(String name) throws IOException {
+        Path file = shows().resolve(name + ".saehae");
+        return Files.isRegularFile(file) ? Files.newInputStream(file) : getResource("shows/" + name + ".saehae");
+    }
+
+    private Path shows() {
+        return getDataFolder().toPath().resolve("shows");
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length != 1) return List.of();
+        Set<String> names = new TreeSet<>(List.of("stop", "kkachi"));
+        try (var files = Files.newDirectoryStream(shows(), "*.saehae")) {
+            files.forEach(f -> names.add(f.getFileName().toString().replaceFirst("\\.saehae$", "")));
+        } catch (IOException ignored) {
+            // The folder is made on start; without it there is nothing more to suggest.
+        }
+        return names.stream().filter(n -> n.startsWith(args[0].toLowerCase(Locale.ROOT))).toList();
+    }
+
+    static BlockFace nearest(float yaw) {
+        BlockFace[] faces = {BlockFace.SOUTH, BlockFace.WEST, BlockFace.NORTH, BlockFace.EAST};
+        return faces[Math.floorMod(Math.round(yaw / 90f), 4)];
+    }
+
+    static BlockDisplay drone(Location pad, int flight) {
+        return pad.getWorld().spawn(pad, BlockDisplay.class, d -> {
+            d.setPersistent(false);
+            d.setBlock(Material.WHITE_CONCRETE.createBlockData());
+            d.setBrightness(new Display.Brightness(15, 15));
+            d.setViewRange(4);
+            d.setTeleportDuration(flight);
+            d.setTransformation(new Transformation(
+                new Vector3f(-.45f), new AxisAngle4f(), new Vector3f(.9f), new AxisAngle4f()));
+        });
+    }
+
+    private final class Show extends BukkitRunnable implements Running {
         private final World world;
         private final Location from;
         private final Vector ahead;
@@ -142,11 +228,6 @@ public final class Saehae extends JavaPlugin {
             center = from.clone().add(ahead.clone().multiply(DISTANCE)).add(0, ALTITUDE, 0);
             center.setYaw(0);
             center.setPitch(0);
-        }
-
-        private static BlockFace nearest(float yaw) {
-            BlockFace[] faces = {BlockFace.SOUTH, BlockFace.WEST, BlockFace.NORTH, BlockFace.EAST};
-            return faces[Math.floorMod(Math.round(yaw / 90f), 4)];
         }
 
         @Override
@@ -176,15 +257,7 @@ public final class Saehae extends JavaPlugin {
             int count = shapes.stream().mapToInt(List::size).max().orElse(0);
             for (int i = 0; i < count; i++) {
                 Location pad = at((i % 20 - 9.5) * SPACING, 0).subtract(0, ALTITUDE - 2 - i / 20, 0);
-                drones.add(world.spawn(pad, BlockDisplay.class, d -> {
-                    d.setPersistent(false);
-                    d.setBlock(Material.WHITE_CONCRETE.createBlockData());
-                    d.setBrightness(new Display.Brightness(15, 15));
-                    d.setViewRange(4);
-                    d.setTeleportDuration(FLIGHT);
-                    d.setTransformation(new Transformation(
-                        new Vector3f(-.45f), new AxisAngle4f(), new Vector3f(.9f), new AxisAngle4f()));
-                }));
+                drones.add(drone(pad, FLIGHT));
             }
         }
 
@@ -235,7 +308,8 @@ public final class Saehae extends JavaPlugin {
             from.getNearbyPlayers(128).forEach(p -> p.showTitle(title));
         }
 
-        void finish() {
+        @Override
+        public void finish() {
             cancel();
             drones.forEach(BlockDisplay::remove);
             drones.clear();
