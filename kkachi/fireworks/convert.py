@@ -48,10 +48,14 @@ print(f"{film}: {w}x{h}, {count / o.fps:.0f}초  ->  서버의 plugins/Saehae/sh
 
 with tempfile.TemporaryDirectory() as tmp:
     ogg = os.path.join(tmp, "a.ogg")
-    run = subprocess.run([ffmpeg, "-v", "error", "-i", o.video, "-map", "0:a:0", "-vn", "-t", str(count / o.fps),
-                          "-c:a", "libvorbis", "-q:a", "4", "-ar", "44100", "-ac", "2", ogg], capture_output=True)
-    if run.returncode:
-        sys.exit("소리는 만들지 못했습니다. 영상에 소리가 없거나 ffmpeg에 libvorbis가 없습니다.\n" + run.stderr.decode(errors="replace"))
+    # Homebrew's ffmpeg has no libvorbis, so fall back to the encoder built into every ffmpeg.
+    for codec in (["libvorbis", "-q:a", "4"], ["vorbis", "-strict", "-2", "-b:a", "160k"]):
+        run = subprocess.run([ffmpeg, "-v", "error", "-y", "-i", o.video, "-map", "0:a:0", "-vn", "-t", str(count / o.fps),
+                              "-ar", "44100", "-ac", "2", "-c:a", *codec, ogg], capture_output=True)
+        if not run.returncode:
+            break
+    else:
+        sys.exit("소리는 만들지 못했습니다. 영상에 소리가 들어 있는지 확인하세요.\n" + run.stderr.decode(errors="replace"))
     pack = f"{o.name}-sound.zip"
     with zipfile.ZipFile(pack, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("pack.mcmeta", json.dumps({"pack": {"description": f"saehae: {o.name}", "min_format": 97, "max_format": 97}}))
