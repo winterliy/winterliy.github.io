@@ -1,0 +1,15 @@
+:root{color-scheme:light;--ink:#12283c;--soft:#48606f;--sky:#174b76;--fruit:#f0712c;--snow:#e3eff5;--bark:#2b2430;accent-color:var(--fruit)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+::selection{background:var(--ink);color:#fff}
+body{margin:0;min-height:100svh;color:var(--ink);font:17px/1.6 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:Hahmlet,"AppleMyungjo",Batang,serif;font-weight:600;margin:0;line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.wrap{max-width:1040px;margin:auto;padding-inline:max(5vw,18px)}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 26px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--sky)}
+.btn:disabled{opacity:.6;cursor:progress}
+.btn:active:not(:disabled){transform:translateY(1px)}

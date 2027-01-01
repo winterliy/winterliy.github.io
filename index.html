@@ -27,7 +27,8 @@ h1,h2,h3{font-family:Hahmlet,"AppleMyungjo",Batang,serif;font-weight:600;margin:
 .wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}
 header{position:relative;height:min(56.9vw,max(640px,min(88vh,1100px)));overflow:hidden;background:var(--sky);color:#fff}
 header>svg{position:absolute;inset:0;width:100%;height:100%}
-header .wrap{position:relative;padding-top:clamp(40px,10vh,104px)}
+header .wrap{position:relative;padding-top:clamp(40px,10vh,104px);pointer-events:none}
+header .wrap>*{width:fit-content;pointer-events:auto}
 h1{font-size:clamp(40px,6vw,76px);line-height:1.04;letter-spacing:-.02em}
 h1 span{display:block}
 header p{margin:22px 0 0;max-width:24em;font-size:clamp(17px,1.3vw,18px)}
@@ -91,7 +92,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <path fill="#fff" d="M1110 790C1150 770 1172 732 1206 740S1262 726 1284 746 1320 780 1360 790z"/>
 <use href="#p" x="800" y="452"/><use href="#p" x="930" y="376"/><use href="#p" x="976" y="232"/><use href="#p" x="1068" y="538"/><use href="#p" x="1168" y="330" transform="translate(-20 130)"/><use href="#p" x="1386" y="156"/><use href="#p" x="1350" y="382"/><use href="#p" x="1196" y="196" transform="translate(-40 -60)"/>
 <path d="M1085 205C1110 110 1140 96 1156 88" fill="none" stroke="#2b2430" stroke-width="8" stroke-linecap="round"/>
-<g transform="translate(868 296)">
+<g id="kkachi" transform="translate(868 296)">
 <path fill="#173a5c" d="M22-26L128-4 124 8 14-2z"/><path fill="#16202c" d="M-58-62C-50-84-22-82-14-62-2-52 30-34 34-16 20 4-30 8-44-22-48-34-46-44-50-52L-76-54z"/>
 <path fill="#fff" d="M-42-28C-26-22-8-16 10 0-12 8-36 2-42-28z"/><path fill="#fff" d="M-18-46C0-44 18-34 24-22 8-22-10-30-18-46z"/><path fill="#2f759f" d="M-4-26C14-20 34-16 62-14L30-2C14-4 2-12-4-26z"/>
 <circle cx="-44" cy="-64" r="3" fill="#fff"/><path d="M-12 2V14M2 2V16" stroke="#16202c" stroke-width="4"/>
@@ -125,5 +126,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </div></section>
 </main>
 <footer><div class="wrap"><span lang="en">Winter Lanuarii Lee</span><a href="https://github.com/winterliy/winterliy.github.io">이 페이지의 소스</a></div></footer>
+<script src="/kkachi/kkachi.js" defer></script>
 </body>
 </html>

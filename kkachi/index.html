@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>까치가 앉은 가지</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f0712c">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600&display=swap">
+<link rel="stylesheet" href="/kkachi/kkachi.css">
+<style>
+body{background:var(--fruit);overflow-x:hidden}
+.top{padding-top:clamp(24px,6vh,64px);max-width:1240px}
+h1{font-size:clamp(36px,5.4vw,68px);margin-top:clamp(12px,3vh,32px)}
+.top p{margin:14px 0 0;max-width:30em;font-size:18px}
+.branch{position:relative;height:150px;margin-top:clamp(56px,9vh,110px);z-index:2;pointer-events:none}
+.branch>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#perch{position:absolute;right:clamp(100px,16vw,300px);top:48px;width:0;height:0}
+#perch svg{position:absolute!important}
+.tags{list-style:none;margin:-76px auto 0;padding-bottom:80px;max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);align-items:start}
+.tags li{padding-top:var(--string);position:relative;transform-origin:50% 0;rotate:var(--lean)}
+.tags li::before{content:"";position:absolute;left:50%;top:0;height:calc(var(--string) + 16px);border-left:2px solid var(--bark);z-index:1}
+.tags a{display:block;background:#fff;padding:36px 20px 26px;text-decoration:none;box-shadow:0 14px 24px -12px #7a2d0866;transform-origin:50% calc(-1*var(--string));transition:rotate .6s cubic-bezier(.16,1,.3,1)}
+.tags li:nth-child(odd) a:hover{rotate:2.5deg}.tags li:nth-child(even) a:hover{rotate:-2.5deg}
+.tags a::before{content:"";position:absolute;left:calc(50% - 5px);top:calc(var(--string) + 11px);width:12px;height:12px;border-radius:50%;background:var(--fruit)}
+.tags svg{display:block;width:100%;max-height:130px;margin-bottom:18px}
+.tags h2{font-size:clamp(21px,2vw,26px)}
+.tags p{margin:8px 0 0;font-size:16px;line-height:1.55;color:var(--soft)}
+.tags a:hover h2{text-decoration:underline;text-decoration-color:var(--fruit);text-decoration-thickness:3px}
+@media(max-width:860px){#perch{top:58px}.tags{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0;align-items:stretch}.tags li{display:flex}.tags a{width:100%}.tags li:nth-child(n+3){--string:44px!important}.tags li:nth-child(n+3)::before{top:-8px}.tags li{rotate:none}}
+@media(max-width:430px){.tags a{padding:32px 14px 20px}}
+@media(prefers-reduced-motion:reduce){.tags a{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+<a class="back" href="/">홈으로</a>
+<h1>까치를 날려 보냈네요</h1>
+<p>까치가 옮겨 앉은 가지에 2027년 1월 1일 하루 동안 만든 것 네 가지를 걸어 두었습니다.</p>
+</header>
+<main>
+<div class="branch" aria-hidden="true">
+<svg viewBox="0 0 1600 150" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-20 92C260 62 480 104 760 84S1260 52 1640 74" stroke="#2b2430" stroke-width="30"/>
+<path d="M420 88C380 60 330 52 296 22M980 76C1010 108 1060 116 1090 140M180 84C150 108 130 112 104 138" stroke="#2b2430" stroke-width="11"/>
+<path d="M-20 80C260 50 480 92 760 72S1260 40 1640 62" stroke="#fff" stroke-width="10"/>
+<path d="M410 76C376 54 330 46 298 20" stroke="#fff" stroke-width="5"/>
+</svg>
+<div id="perch"></div>
+</div>
+<ul class="wrap tags">
+<li style="--string:96px;--lean:-.8deg"><a href="2026/"><svg viewBox="0 0 160 110" aria-hidden="true" stroke-width="4"><path d="M10 96V17" stroke="#f0712c"/><path d="M16 96V23" stroke="#f0712c"/><path d="M22 96V62" stroke="#f0712c"/><path d="M28 96V61" stroke="#f0712c"/><path d="M34 96V74" stroke="#f0712c"/><path d="M40 96V85" stroke="#f0712c"/><path d="M46 96V92" stroke="#174b76"/><path d="M52 96V95" stroke="#174b76"/><path d="M58 96V95" stroke="#174b76"/><path d="M64 96V91" stroke="#174b76"/><path d="M70 96V86" stroke="#174b76"/><path d="M76 96V89" stroke="#174b76"/><path d="M82 96V87" stroke="#174b76"/><path d="M88 96V91" stroke="#174b76"/><path d="M94 96V90" stroke="#174b76"/><path d="M100 96V78" stroke="#174b76"/><path d="M106 96V82" stroke="#174b76"/><path d="M112 96V84" stroke="#174b76"/><path d="M118 96V80" stroke="#174b76"/><path d="M124 96V50" stroke="#174b76"/><path d="M130 96V77" stroke="#174b76"/><path d="M136 96V80" stroke="#174b76"/><path d="M142 96V62" stroke="#174b76"/><path d="M148 96V36" stroke="#174b76"/></svg><h2>2026 개발 연말결산</h2><p>커밋 1,337개를 세어 봤습니다. 거의 절반이 새벽이었습니다.</p></a></li>
+<li style="--string:150px;--lean:.6deg"><a href="button/"><svg viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="84" rx="62" ry="18" fill="#c9d8e0"/><path d="M34 62V76C34 98 126 98 126 76V62z" fill="#cf4f1b"/><ellipse cx="80" cy="60" rx="46" ry="20" fill="#f0712c"/><path d="M50 56C56 47 70 45 82 45" stroke="#ffad72" stroke-width="5" fill="none" stroke-linecap="round"/></svg><h2>1일 1버튼</h2><p>누르면 일이 벌어집니다. 2027번째에 끝납니다.</p></a></li>
+<li style="--string:112px;--lean:-.4deg"><a href="capsule/"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M0 62H160V110H0z" fill="#2b2430"/><path d="M0 62C40 54 120 54 160 62V68H0z" fill="#e3eff5"/><g transform="rotate(-16 80 86)"><rect x="46" y="74" width="68" height="26" rx="13" fill="#a9d0df"/><path d="M80 74H101A13 13 0 0 1 101 100H80z" fill="#f0712c"/></g><path d="M118 62V22" stroke="#5a4b57" stroke-width="5"/><path d="M118 20H148V40H118z" fill="#f0712c"/></svg><h2>타임캡슐 묻기</h2><p>2028년 1월 1일 전에는 아무도 열 수 없는 편지를 씁니다.</p></a></li>
+<li style="--string:164px;--lean:.9deg"><a href="fireworks/"><svg viewBox="0 0 160 110" aria-hidden="true"><path d="M0 0H160V110H0z" fill="#0f2438"/><circle cx="22" cy="38" r="2" fill="#ffd34d"/><circle cx="27" cy="38" r="2" fill="#ffd34d"/><circle cx="32" cy="38" r="2" fill="#ffd34d"/><circle cx="57" cy="38" r="2" fill="#fff"/><circle cx="62" cy="38" r="2" fill="#fff"/><circle cx="67" cy="38" r="2" fill="#fff"/><circle cx="92" cy="38" r="2" fill="#ffd34d"/><circle cx="97" cy="38" r="2" fill="#ffd34d"/><circle cx="102" cy="38" r="2" fill="#ffd34d"/><circle cx="122" cy="38" r="2" fill="#f0712c"/><circle cx="127" cy="38" r="2" fill="#f0712c"/><circle cx="132" cy="38" r="2" fill="#f0712c"/><circle cx="137" cy="38" r="2" fill="#f0712c"/><circle cx="142" cy="38" r="2" fill="#f0712c"/><circle cx="17" cy="43" r="2" fill="#ffd34d"/><circle cx="37" cy="43" r="2" fill="#ffd34d"/><circle cx="52" cy="43" r="2" fill="#fff"/><circle cx="72" cy="43" r="2" fill="#fff"/><circle cx="87" cy="43" r="2" fill="#ffd34d"/><circle cx="107" cy="43" r="2" fill="#ffd34d"/><circle cx="142" cy="43" r="2" fill="#f0712c"/><circle cx="37" cy="48" r="2" fill="#ffd34d"/><circle cx="52" cy="48" r="2" fill="#fff"/><circle cx="72" cy="48" r="2" fill="#fff"/><circle cx="107" cy="48" r="2" fill="#ffd34d"/><circle cx="137" cy="48" r="2" fill="#f0712c"/><circle cx="32" cy="53" r="2" fill="#ffd34d"/><circle cx="52" cy="53" r="2" fill="#fff"/><circle cx="72" cy="53" r="2" fill="#fff"/><circle cx="102" cy="53" r="2" fill="#ffd34d"/><circle cx="132" cy="53" r="2" fill="#f0712c"/><circle cx="27" cy="58" r="2" fill="#ffd34d"/><circle cx="52" cy="58" r="2" fill="#fff"/><circle cx="72" cy="58" r="2" fill="#fff"/><circle cx="97" cy="58" r="2" fill="#ffd34d"/><circle cx="132" cy="58" r="2" fill="#f0712c"/><circle cx="22" cy="63" r="2" fill="#ffd34d"/><circle cx="52" cy="63" r="2" fill="#fff"/><circle cx="72" cy="63" r="2" fill="#fff"/><circle cx="92" cy="63" r="2" fill="#ffd34d"/><circle cx="132" cy="63" r="2" fill="#f0712c"/><circle cx="17" cy="68" r="2" fill="#ffd34d"/><circle cx="22" cy="68" r="2" fill="#ffd34d"/><circle cx="27" cy="68" r="2" fill="#ffd34d"/><circle cx="32" cy="68" r="2" fill="#ffd34d"/><circle cx="37" cy="68" r="2" fill="#ffd34d"/><circle cx="57" cy="68" r="2" fill="#fff"/><circle cx="62" cy="68" r="2" fill="#fff"/><circle cx="67" cy="68" r="2" fill="#fff"/><circle cx="87" cy="68" r="2" fill="#ffd34d"/><circle cx="92" cy="68" r="2" fill="#ffd34d"/><circle cx="97" cy="68" r="2" fill="#ffd34d"/><circle cx="102" cy="68" r="2" fill="#ffd34d"/><circle cx="107" cy="68" r="2" fill="#ffd34d"/><circle cx="132" cy="68" r="2" fill="#f0712c"/><path d="M0 110V98H20V90H44V98H84V92H116V100H160V110z" fill="#2f759f"/></svg><h2>마인크래프트 새해 불꽃놀이</h2><p>명령어 하나로 밤하늘에 2027을 띄우는 플러그인을 내려받습니다.</p></a></li>
+</ul>
+</main>
+<script src="/kkachi/kkachi.js"></script>
+<script>
+(() => {
+  const K = Kkachi, perch = document.getElementById('perch')
+  const scale = innerWidth < 860 ? .62 : .9
+  const sit = () => {
+    const svg = K.loose(scale)
+    svg.style.top = -16 * scale + 'px'
+    perch.replaceChildren(svg)
+    return svg
+  }
+  const arrived = sessionStorage.getItem('kkachi')
+  sessionStorage.removeItem('kkachi')
+  if (!arrived || K.calm) return void sit()
+  const box = perch.getBoundingClientRect()
+  const x = box.left, y = box.top - 16 * scale
+  const svg = K.loose(scale)
+  document.body.append(svg)
+  K.fly(svg, [innerWidth + 160 * scale, -80], [x + innerWidth * .1, y - 40], [x, y], 1100, 'cubic-bezier(.2,.6,.3,1)', t => 14 - 14 * t).then(() => {
+    svg.remove()
+    const b = sit().querySelector('[data-body]')
+    b.animate([{ transform: 'translateY(4px) rotate(-5deg)' }, { transform: 'rotate(3deg)' }, { transform: 'none' }], { duration: 420, easing: 'ease-out' })
+  })
+})()
+</script>
+</body>
+</html>

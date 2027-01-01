@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>마인크래프트 새해 불꽃놀이</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f2438">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600&display=swap">
+<link rel="stylesheet" href="/kkachi/kkachi.css">
+<style>
+body{background:#0f2438;color:#fff}
+::selection{background:var(--fruit);color:var(--ink)}
+:focus-visible{outline-color:var(--fruit)}
+.wrap{padding-block:20px 72px;max-width:1120px}
+canvas{display:block;width:100%;height:min(52svh,520px);margin:8px 0 0}
+h1{font-size:clamp(34px,5.6vw,64px)}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px clamp(32px,6vw,88px);margin-top:12px}
+.two p{max-width:34em}
+h2{font-size:26px;margin-top:6px}
+.btn{background:var(--fruit);color:var(--ink);margin-top:12px}.btn:hover{background:#ff8a4a}
+ol{padding-left:1.3em;margin:14px 0 0}li{padding:5px 0 5px 4px}li::marker{font-weight:600;color:#ffad72}
+code{font-family:ui-monospace,Menlo,monospace;color:#ffd34d;font-size:.94em}
+.small{color:#bcd9e5;font-size:16px}
+figcaption{color:#bcd9e5;font-size:15px;text-align:center}figure{margin:0 0 36px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}canvas{height:46svh}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="/kkachi/">까치가 앉은 가지로</a>
+<figure><canvas role="img" aria-label="드론이 2027, 까치, 감 모양으로 차례로 바뀌는 대형 미리보기"></canvas>
+<figcaption>플러그인이 쓰는 대형 파일을 그대로 그린 미리보기입니다. 게임 화면은 아닙니다.</figcaption></figure>
+<h1>마인크래프트 새해 불꽃놀이</h1>
+<div class="two">
+<div>
+<p>바라보는 쪽 하늘로 드론 121대가 떠올라 2027, 까치, 감을 차례로 그리고, 마지막에 불꽃으로 터집니다. 약 40초짜리 공연입니다.</p>
+<p>블록은 하나도 놓거나 부수지 않습니다. 드론은 공연이 끝나면 모두 사라집니다.</p>
+<a class="btn" href="saehae-1.0.0.jar" download>saehae-1.0.0.jar 내려받기</a>
+<p class="small">Paper 26.3과 Java 25가 필요합니다. <a href="https://github.com/winterliy/winterliy.github.io/tree/master/kkachi/fireworks/source">소스 코드 보기</a></p>
+</div>
+<div>
+<h2>쓰는 법</h2>
+<ol>
+<li>서버의 <code>plugins</code> 폴더에 파일을 넣고 서버를 다시 켭니다.</li>
+<li>탁 트인 곳에서 <code>/time set midnight</code>으로 밤을 만듭니다.</li>
+<li>하늘이 넓은 쪽을 보고 <code>/saehae</code>를 입력합니다.</li>
+<li>도중에 멈추려면 <code>/saehae stop</code>을 입력합니다.</li>
+</ol>
+<p class="small">관리자(OP)만 쓸 수 있습니다. 다른 사람에게는 <code>saehae.use</code> 권한을 주면 됩니다.</p>
+</div>
+</div>
+</main>
+<script>
+(async () => {
+  const text = await (await fetch('source/src/main/resources/shapes.txt')).text()
+  const color = { W: '#fff', O: '#f0712c', Y: '#ffd34d', B: '#6fc0ea', N: '#3f6fd8', G: '#8fc94f' }
+  const shapes = text.trim().split(/\n\n/).map(s => {
+    const rows = s.split('\n').filter(r => r[0] !== '#'), w = Math.max(...rows.map(r => r.length))
+    return rows.flatMap((r, y) => [...r].flatMap((k, x) => color[k] ? [{ x: x - (w - 1) / 2, y: y - (rows.length - 1) / 2, c: color[k] }] : []))
+  })
+  const count = Math.max(...shapes.map(s => s.length))
+  const cv = document.querySelector('canvas'), g = cv.getContext('2d')
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const HOLD = 3200, MOVE = 1600
+  const draw = now => {
+    const d = Math.min(2, devicePixelRatio), w = cv.clientWidth, h = cv.clientHeight
+    if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d) }
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h)
+    const cell = Math.min(w / 29, h / 14), t = calm ? 0 : now, step = HOLD + MOVE
+    const k = Math.floor(t / step) % shapes.length, p = Math.max(0, (t % step - HOLD) / MOVE)
+    const e = p * p * (3 - 2 * p), a = shapes[k], b = shapes[(k + 1) % shapes.length]
+    for (let i = 0; i < count; i++) {
+      const m = a[i % a.length], n = b[i % b.length]
+      g.fillStyle = p > .5 ? n.c : m.c
+      g.fillRect(w / 2 + (m.x + (n.x - m.x) * e - .3) * cell, h / 2 + (m.y + (n.y - m.y) * e - .3) * cell, cell * .6, cell * .6)
+    }
+    if (!calm) requestAnimationFrame(draw)
+  }
+  requestAnimationFrame(draw)
+  if (calm) addEventListener('resize', () => draw(0))
+})()
+</script>
+</body>
+</html>

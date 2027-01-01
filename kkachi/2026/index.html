@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 개발 연말결산</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#174b76">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600&display=swap">
+<link rel="stylesheet" href="/kkachi/kkachi.css">
+<style>
+body{background:var(--sky)}
+section{padding-block:clamp(64px,11vw,140px)}
+h1{font-size:clamp(40px,7.4vw,92px);line-height:1.08}
+h2{font-size:clamp(30px,4.8vw,58px)}
+p{max-width:34em;font-size:18px;margin:20px 0 0}
+.back{margin-top:-24px;margin-bottom:28px}
+.sky{background:var(--sky);color:#fff}.night{background:#0f2438;color:#fff}.fruit{background:var(--fruit)}.snow{background:var(--snow)}.white{background:#fff}
+.sky :focus-visible{outline-color:var(--fruit)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:clamp(160px,26vw,300px);margin-top:48px}
+.bars i{flex:1;height:max(2px,calc(var(--v)/var(--max)*100%));background:#8dbcd1}
+.bars .hot{background:var(--fruit)}
+.bars i:hover{background:#fff}
+.axis{display:flex;justify-content:space-between;margin-top:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.key{font-size:15px;margin-top:16px}
+.code{font-family:ui-monospace,Menlo,monospace;letter-spacing:-.03em;overflow-wrap:anywhere}
+.say{font-size:clamp(22px,3.4vw,40px);line-height:1.35;max-width:none;margin-top:36px}
+ol,ul{list-style:none;margin:40px 0 0;padding:0}
+.rank li{display:grid;grid-template-columns:8.5em 3.2em 1fr;gap:12px;align-items:center;min-height:40px;font-variant-numeric:tabular-nums}
+.rank b{text-align:right}.rank i{height:16px;width:calc(var(--v)/804*100%);min-width:3px;background:var(--sky)}.rank li:first-child i{background:var(--fruit)}
+.sleep{display:flex;flex-wrap:wrap;gap:6px 36px;font:600 clamp(28px,4.6vw,54px)/1.25 Hahmlet,serif}
+.end .btn{margin-top:32px;background:#fff;color:var(--ink)}.end .btn:hover{background:var(--snow)}
+.end small{display:block;margin-top:48px;font-size:15px;max-width:44em}
+@media(max-width:520px){.rank li{grid-template-columns:6.4em 2.6em 1fr;gap:8px}.bars{gap:1px}}
+</style>
+</head>
+<body>
+<main>
+<section class="sky"><div class="wrap">
+<a class="back" href="/kkachi/">까치가 앉은 가지로</a>
+<h1>2026년에 1,337번 커밋했습니다</h1>
+<p>첫 커밋은 9월 28일 저녁 8시 47분이었습니다. 그날부터 연말까지 95일 가운데 57일을 커밋했고, 10월에는 18일을 쉬지 않고 이어 갔습니다.</p>
+<div class="bars" style="--max:125" role="img" aria-label="9월 28일부터 12월 31일까지 날짜별 커밋 수. 10월 17일이 125개로 가장 많습니다."><i style="--v:1" title="9월 28일 1개"></i><i style="--v:0" title="9월 29일 0개"></i><i style="--v:0" title="9월 30일 0개"></i><i style="--v:0" title="10월 1일 0개"></i><i style="--v:0" title="10월 2일 0개"></i><i style="--v:0" title="10월 3일 0개"></i><i style="--v:1" title="10월 4일 1개"></i><i style="--v:5" title="10월 5일 5개"></i><i style="--v:8" title="10월 6일 8개"></i><i style="--v:1" title="10월 7일 1개"></i><i style="--v:1" title="10월 8일 1개"></i><i style="--v:2" title="10월 9일 2개"></i><i style="--v:53" title="10월 10일 53개"></i><i style="--v:1" title="10월 11일 1개"></i><i style="--v:9" title="10월 12일 9개"></i><i style="--v:11" title="10월 13일 11개"></i><i style="--v:3" title="10월 14일 3개"></i><i style="--v:1" title="10월 15일 1개"></i><i style="--v:12" title="10월 16일 12개"></i><i style="--v:125" class=hot title="10월 17일 125개"></i><i style="--v:43" title="10월 18일 43개"></i><i style="--v:4" title="10월 19일 4개"></i><i style="--v:3" title="10월 20일 3개"></i><i style="--v:8" title="10월 21일 8개"></i><i style="--v:0" title="10월 22일 0개"></i><i style="--v:8" title="10월 23일 8개"></i><i style="--v:68" title="10월 24일 68개"></i><i style="--v:36" title="10월 25일 36개"></i><i style="--v:1" title="10월 26일 1개"></i><i style="--v:0" title="10월 27일 0개"></i><i style="--v:0" title="10월 28일 0개"></i><i style="--v:3" title="10월 29일 3개"></i><i style="--v:15" title="10월 30일 15개"></i><i style="--v:15" title="10월 31일 15개"></i><i style="--v:55" title="11월 1일 55개"></i><i style="--v:4" title="11월 2일 4개"></i><i style="--v:4" title="11월 3일 4개"></i><i style="--v:19" title="11월 4일 19개"></i><i style="--v:65" title="11월 5일 65개"></i><i style="--v:27" title="11월 6일 27개"></i><i style="--v:0" title="11월 7일 0개"></i><i style="--v:54" title="11월 8일 54개"></i><i style="--v:106" title="11월 9일 106개"></i><i style="--v:78" title="11월 10일 78개"></i><i style="--v:70" title="11월 11일 70개"></i><i style="--v:24" title="11월 12일 24개"></i><i style="--v:27" title="11월 13일 27개"></i><i style="--v:11" title="11월 14일 11개"></i><i style="--v:15" title="11월 15일 15개"></i><i style="--v:2" title="11월 16일 2개"></i><i style="--v:0" title="11월 17일 0개"></i><i style="--v:22" title="11월 18일 22개"></i><i style="--v:23" title="11월 19일 23개"></i><i style="--v:20" title="11월 20일 20개"></i><i style="--v:45" title="11월 21일 45개"></i><i style="--v:13" title="11월 22일 13개"></i><i style="--v:0" title="11월 23일 0개"></i><i style="--v:12" title="11월 24일 12개"></i><i style="--v:28" title="11월 25일 28개"></i><i style="--v:23" title="11월 26일 23개"></i><i style="--v:89" title="11월 27일 89개"></i><i style="--v:31" title="11월 28일 31개"></i><i style="--v:11" title="11월 29일 11개"></i><i style="--v:0" title="11월 30일 0개"></i><i style="--v:0" title="12월 1일 0개"></i><i style="--v:0" title="12월 2일 0개"></i><i style="--v:0" title="12월 3일 0개"></i><i style="--v:3" title="12월 4일 3개"></i><i style="--v:5" title="12월 5일 5개"></i><i style="--v:0" title="12월 6일 0개"></i><i style="--v:0" title="12월 7일 0개"></i><i style="--v:0" title="12월 8일 0개"></i><i style="--v:0" title="12월 9일 0개"></i><i style="--v:1" title="12월 10일 1개"></i><i style="--v:0" title="12월 11일 0개"></i><i style="--v:0" title="12월 12일 0개"></i><i style="--v:0" title="12월 13일 0개"></i><i style="--v:0" title="12월 14일 0개"></i><i style="--v:0" title="12월 15일 0개"></i><i style="--v:0" title="12월 16일 0개"></i><i style="--v:0" title="12월 17일 0개"></i><i style="--v:0" title="12월 18일 0개"></i><i style="--v:0" title="12월 19일 0개"></i><i style="--v:0" title="12월 20일 0개"></i><i style="--v:0" title="12월 21일 0개"></i><i style="--v:0" title="12월 22일 0개"></i><i style="--v:0" title="12월 23일 0개"></i><i style="--v:0" title="12월 24일 0개"></i><i style="--v:0" title="12월 25일 0개"></i><i style="--v:0" title="12월 26일 0개"></i><i style="--v:11" title="12월 27일 11개"></i><i style="--v:1" title="12월 28일 1개"></i><i style="--v:0" title="12월 29일 0개"></i><i style="--v:0" title="12월 30일 0개"></i><i style="--v:0" title="12월 31일 0개"></i></div>
+<div class="axis"><span>9월 28일</span><span>12월 31일</span></div>
+</div></section>
+<section class="fruit"><div class="wrap">
+<h2>10월 17일 토요일, 하루 125개</h2>
+<p>한 해에서 가장 바쁜 날이었습니다. 125개 전부 INAZINA 커밋입니다. 요일로 따져도 토요일이 353개로 1등입니다.</p>
+</div></section>
+<section class="night"><div class="wrap">
+<h2>거의 절반이 새벽에 나왔습니다</h2>
+<p>636개, 48%가 자정부터 아침 6시 사이의 커밋입니다. 아침 7시대 커밋은 한 개도 없습니다.</p>
+<div class="bars" style="--max:198" role="img" aria-label="시간대별 커밋 수. 자정 0시대가 198개로 가장 많고 7시대는 0개입니다."><i style="--v:198" class=hot title="0시 198개"></i><i style="--v:182" class=hot title="1시 182개"></i><i style="--v:85" class=hot title="2시 85개"></i><i style="--v:87" class=hot title="3시 87개"></i><i style="--v:56" class=hot title="4시 56개"></i><i style="--v:28" class=hot title="5시 28개"></i><i style="--v:10" title="6시 10개"></i><i style="--v:0" title="7시 0개"></i><i style="--v:2" title="8시 2개"></i><i style="--v:12" title="9시 12개"></i><i style="--v:25" title="10시 25개"></i><i style="--v:17" title="11시 17개"></i><i style="--v:22" title="12시 22개"></i><i style="--v:12" title="13시 12개"></i><i style="--v:16" title="14시 16개"></i><i style="--v:44" title="15시 44개"></i><i style="--v:35" title="16시 35개"></i><i style="--v:30" title="17시 30개"></i><i style="--v:39" title="18시 39개"></i><i style="--v:114" title="19시 114개"></i><i style="--v:48" title="20시 48개"></i><i style="--v:41" title="21시 41개"></i><i style="--v:84" title="22시 84개"></i><i style="--v:150" title="23시 150개"></i></div>
+<div class="axis"><span>0시</span><span>6시</span><span>12시</span><span>18시</span><span>23시</span></div>
+<p class="key">주황색이 자정부터 6시 전까지입니다.</p>
+<p class="say">가장 늦게까지 버틴 커밋은 10월 10일 새벽 5시 55분, 메시지는 <span class="code">run file</span>.</p>
+</div></section>
+<section class="white"><div class="wrap">
+<h2>같은 말을 58번 했습니다</h2>
+<p class="say"><span class="code">Stop ignoring markdown docs and READMEs</span></p>
+<p>그 전에 <span class="code">Stop tracking markdown docs and READMEs</span>도 16번 했습니다. 마크다운을 뺐다가 도로 넣은 셈입니다. 가장 짧은 메시지는 <span class="code">-</span> 한 글자였습니다.</p>
+</div></section>
+<section class="snow"><div class="wrap">
+<h2>커밋 열 개 중 여섯 개는 INAZINA</h2>
+<ol class="rank"><li><span>INAZINA</span><b>804</b><i style="--v:804"></i></li><li><span>ledge</span><b>97</b><i style="--v:97"></i></li><li><span>gesturing</span><b>92</b><i style="--v:92"></i></li><li><span>maple</span><b>80</b><i style="--v:80"></i></li><li><span>GLAP</span><b>74</b><i style="--v:74"></i></li><li><span>polixit</span><b>59</b><i style="--v:59"></i></li><li><span>novi</span><b>53</b><i style="--v:53"></i></li><li><span>motopoly</span><b>25</b><i style="--v:25"></i></li><li><span>penetra</span><b>22</b><i style="--v:22"></i></li><li><span>aemil</span><b>15</b><i style="--v:15"></i></li><li><span>그 밖의 7곳</span><b>16</b><i style="--v:16"></i></li></ol>
+<p>가장 많이 고친 파일도 여기 있습니다. INAZINA의 <span class="code">web_api/server.py</span>를 233번 고쳤습니다.</p>
+</div></section>
+<section class="night"><div class="wrap">
+<h2>보관함에 들어간 프로젝트</h2>
+<ul class="sleep"><li>ledge</li><li>gesturing</li><li>maple</li><li>GLAP</li><li>polixit</li><li>novi</li><li>penetra</li><li>aemil</li></ul>
+<p>여덟 개 모두 2026년에 만들고 2026년에 커밋한 저장소입니다. 지금은 읽기 전용으로 쉬고 있습니다.</p>
+</div></section>
+<section class="sky end"><div class="wrap">
+<h2>2027년에도 잘 부탁합니다</h2>
+<a class="btn" href="/kkachi/">까치가 앉은 가지로</a>
+<small>GitHub 공개 저장소에 있는 본인 커밋만, 한국 시간으로 셌습니다. 모든 브랜치와 병합 커밋을 포함하고 같은 커밋은 한 번만 셌습니다. 집계일은 2027년 1월 1일입니다.</small>
+</div></section>
+</main>
+</body>
+</html>
