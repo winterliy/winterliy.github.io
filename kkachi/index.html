@@ -20,19 +20,23 @@ h1{font-size:clamp(36px,5.4vw,68px);margin-top:clamp(12px,3vh,32px)}
 .branch>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #perch{position:absolute;right:clamp(100px,16vw,300px);top:48px;width:0;height:0}
 #perch svg{position:absolute!important}
+#poke{position:absolute;left:-84px;top:-96px;width:200px;height:100px;padding:0;border:0;background:none;pointer-events:auto;cursor:default;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#talk{position:absolute;min-width:170px;text-align:center;right:-60px;bottom:104px;margin:0;padding:10px 18px;background:#fff;border-radius:14px;white-space:nowrap;font-weight:600;max-width:none;opacity:0;translate:0 6px;transition:opacity .2s,translate .3s cubic-bezier(.16,1,.3,1)}
+#talk.on{opacity:1;translate:0 0}
+#talk::after{content:"";position:absolute;right:112px;top:calc(100% - 1px);border:solid #0000;border-width:12px 12px 0 2px;border-top-color:#fff}
 .tags{list-style:none;margin:-76px auto 0;padding-bottom:80px;max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.6vw,36px);align-items:start}
-.tags li{padding-top:var(--string);position:relative;transform-origin:50% 0;rotate:var(--lean)}
+.tags li{padding-top:var(--string);position:relative;transform-origin:50% 0;rotate:var(--lean);transition:rotate .6s cubic-bezier(.16,1,.3,1)}
 .tags li::before{content:"";position:absolute;left:50%;top:0;height:calc(var(--string) + 16px);border-left:2px solid var(--bark);z-index:1}
-.tags a{display:block;background:#fff;padding:36px 20px 26px;text-decoration:none;box-shadow:0 14px 24px -12px #7a2d0866;transform-origin:50% calc(-1*var(--string));transition:rotate .6s cubic-bezier(.16,1,.3,1)}
-.tags li:nth-child(odd) a:hover{rotate:2.5deg}.tags li:nth-child(even) a:hover{rotate:-2.5deg}
-.tags a::before{content:"";position:absolute;left:calc(50% - 5px);top:calc(var(--string) + 11px);width:12px;height:12px;border-radius:50%;background:var(--fruit)}
+.tags a{display:block;position:relative;background:#fff;padding:36px 20px 26px;text-decoration:none;box-shadow:0 14px 24px -12px #7a2d0866}
+@media(hover:hover) and (min-width:861px){.tags li:nth-child(odd):has(a:hover){rotate:2deg}.tags li:nth-child(even):has(a:hover){rotate:-2deg}}
+.tags a::before{content:"";position:absolute;left:calc(50% - 5px);top:11px;width:12px;height:12px;border-radius:50%;background:var(--fruit)}
 .tags svg{display:block;width:100%;max-height:130px;margin-bottom:18px}
 .tags h2{font-size:clamp(21px,2vw,26px)}
 .tags p{margin:8px 0 0;font-size:16px;line-height:1.55;color:var(--soft)}
 .tags a:hover h2{text-decoration:underline;text-decoration-color:var(--fruit);text-decoration-thickness:3px}
-@media(max-width:860px){#perch{top:58px}.tags{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0;align-items:stretch}.tags li{display:flex}.tags a{width:100%}.tags li:nth-child(n+3){--string:44px!important}.tags li:nth-child(n+3)::before{top:-8px}.tags li{rotate:none}}
+@media(max-width:860px){#perch{top:58px}#poke{left:-56px;top:-66px;width:136px;height:70px}#talk{right:-80px;bottom:74px}#talk::after{right:110px}.tags{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0;align-items:stretch}.tags li{display:flex}.tags a{width:100%}.tags li:nth-child(n+3){--string:44px!important}.tags li:nth-child(n+3)::before{top:-8px}.tags li{rotate:none}}
 @media(max-width:430px){.tags a{padding:32px 14px 20px}}
-@media(prefers-reduced-motion:reduce){.tags a{transition:none}}
+@media(prefers-reduced-motion:reduce){.tags li{transition:none}}
 </style>
 </head>
 <body>
@@ -42,14 +46,14 @@ h1{font-size:clamp(36px,5.4vw,68px);margin-top:clamp(12px,3vh,32px)}
 <p>까치가 옮겨 앉은 가지에 2027년 1월 1일 하루 동안 만든 것 네 가지를 걸어 두었습니다.</p>
 </header>
 <main>
-<div class="branch" aria-hidden="true">
-<svg viewBox="0 0 1600 150" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<div class="branch">
+<svg aria-hidden="true" viewBox="0 0 1600 150" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M-20 92C260 62 480 104 760 84S1260 52 1640 74" stroke="#2b2430" stroke-width="30"/>
 <path d="M420 88C380 60 330 52 296 22M980 76C1010 108 1060 116 1090 140M180 84C150 108 130 112 104 138" stroke="#2b2430" stroke-width="11"/>
 <path d="M-20 80C260 50 480 92 760 72S1260 40 1640 62" stroke="#fff" stroke-width="10"/>
 <path d="M410 76C376 54 330 46 298 20" stroke="#fff" stroke-width="5"/>
 </svg>
-<div id="perch"></div>
+<div id="perch"><span id="seat"></span><button id="poke" type="button" aria-label="까치" hidden></button><p id="talk" role="status"></p></div>
 </div>
 <ul class="wrap tags">
 <li style="--string:96px;--lean:-.8deg"><a href="2026/"><svg viewBox="0 0 160 110" aria-hidden="true" stroke-width="4"><path d="M10 96V17" stroke="#f0712c"/><path d="M16 96V23" stroke="#f0712c"/><path d="M22 96V62" stroke="#f0712c"/><path d="M28 96V61" stroke="#f0712c"/><path d="M34 96V74" stroke="#f0712c"/><path d="M40 96V85" stroke="#f0712c"/><path d="M46 96V92" stroke="#174b76"/><path d="M52 96V95" stroke="#174b76"/><path d="M58 96V95" stroke="#174b76"/><path d="M64 96V91" stroke="#174b76"/><path d="M70 96V86" stroke="#174b76"/><path d="M76 96V89" stroke="#174b76"/><path d="M82 96V87" stroke="#174b76"/><path d="M88 96V91" stroke="#174b76"/><path d="M94 96V90" stroke="#174b76"/><path d="M100 96V78" stroke="#174b76"/><path d="M106 96V82" stroke="#174b76"/><path d="M112 96V84" stroke="#174b76"/><path d="M118 96V80" stroke="#174b76"/><path d="M124 96V50" stroke="#174b76"/><path d="M130 96V77" stroke="#174b76"/><path d="M136 96V80" stroke="#174b76"/><path d="M142 96V62" stroke="#174b76"/><path d="M148 96V36" stroke="#174b76"/></svg><h2>2026 개발 연말결산</h2><p>커밋 1,337개를 세어 봤습니다. 거의 절반이 새벽이었습니다.</p></a></li>
@@ -66,8 +70,26 @@ h1{font-size:clamp(36px,5.4vw,68px);margin-top:clamp(12px,3vh,32px)}
   const sit = () => {
     const svg = K.loose(scale)
     svg.style.top = -16 * scale + 'px'
-    perch.replaceChildren(svg)
+    document.getElementById('seat').replaceChildren(svg)
+    poke.hidden = false
     return svg
+  }
+  // Poke it again and it asks for a break. In the end it just pretends to sleep.
+  const poke = document.getElementById('poke'), talk = document.getElementById('talk')
+  const lines = ['방금 날아왔어요. 좀 쉴게요.', '숨 좀 돌리고요.', '날개가 아직 얼얼해요.', '감이라도 하나 주고 부르세요.', '오늘 새해 첫날이에요. 쉬는 날.', '(자는 척한다)']
+  let said = 0, quiet
+  poke.onclick = () => {
+    const bird = perch.querySelector('[data-body]'), asleep = said >= lines.length - 1
+    talk.textContent = lines[Math.min(said++, lines.length - 1)]
+    talk.classList.add('on')
+    clearTimeout(quiet)
+    quiet = setTimeout(() => talk.classList.remove('on'), 2600)
+    if (asleep) {
+      const eye = bird.querySelector('circle')
+      if (eye) eye.outerHTML = '<path d="M-49-64Q-44-60-39-64" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/>'
+    } else if (!K.calm) {
+      bird.animate([{ transform: 'none' }, { transform: 'translateX(4px) rotate(3deg)' }, { transform: 'translateX(-2px) rotate(-1deg)' }, { transform: 'none' }], { duration: 380, easing: 'ease-out' })
+    }
   }
   const arrived = sessionStorage.getItem('kkachi')
   sessionStorage.removeItem('kkachi')
