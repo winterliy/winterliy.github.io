@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>거래소 히트맵 · 나루</title>
+<link rel="canonical" href="https://winterliy.github.io/INAZINA/naru/?route=/heatmap">
+<a href="/INAZINA/naru/?route=/heatmap">나루 거래소 히트맵 열기</a>
+<script>
+  const target = new URL(document.querySelector("a").href);
+  const exchange = new URLSearchParams(location.search).get("exchange");
+  if (exchange) target.searchParams.set("exchange", exchange);
+  location.replace(target.href);
+</script>
+</html>
