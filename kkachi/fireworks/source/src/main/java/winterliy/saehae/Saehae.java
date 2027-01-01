@@ -54,10 +54,13 @@ public final class Saehae extends JavaPlugin {
     private record Pixel(double x, double y, Material block) {}
 
     private final List<List<Pixel>> shapes = new ArrayList<>();
+    private final Packs packs = new Packs(this);
     private Running show;
 
     @Override
     public void onEnable() {
+        saveDefaultConfig();
+        getServer().getPluginManager().registerEvents(packs, this);
         try {
             Files.createDirectories(shows());
         } catch (IOException e) {
@@ -82,6 +85,7 @@ public final class Saehae extends JavaPlugin {
     @Override
     public void onDisable() {
         if (show != null) show.finish();
+        packs.stop();
     }
 
     private static List<Pixel> parse(List<String> rows) {
@@ -163,7 +167,20 @@ public final class Saehae extends JavaPlugin {
             sender.sendMessage("너무 높은 곳입니다. 조금 내려가서 다시 해 주세요.");
             return true;
         }
-        Screen screen = new Screen(from, film, name, () -> show = null);
+        Path sound = shows().resolve(name + "-sound.zip");
+        if (film.notes().length == 0) {
+            if (Files.isRegularFile(sound)) {
+                try {
+                    packs.send(sound, from.getNearbyPlayers(Screen.RANGE));
+                } catch (IOException e) {
+                    getLogger().warning("소리 팩을 보낼 수 없습니다 (pack-port " + getConfig().getInt("pack-port") + "): " + e.getMessage());
+                    sender.sendMessage("소리 팩을 보내지 못해 화면만 나옵니다. 서버 기록을 확인해 주세요.");
+                }
+            } else {
+                sender.sendMessage("shows 폴더에 " + name + "-sound.zip 이 없어 소리는 나오지 않습니다.");
+            }
+        }
+        Screen screen = new Screen(from, film, name, packs::settled, () -> show = null);
         show = screen;
         screen.runTaskTimer(this, 0, 1);
         sender.sendMessage("'" + name + "' 상영을 시작합니다. " + film.width() * film.height() + "대, "

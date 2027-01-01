@@ -3,6 +3,7 @@ package winterliy.saehae;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.sound.Sound;
 import org.bukkit.Location;
@@ -16,6 +17,9 @@ import org.bukkit.util.Vector;
 
 /** A wall of drones that switch on and off to show a film. */
 final class Screen extends BukkitRunnable implements Saehae.Running {
+    static final int RANGE = 160;
+    /** How long the drones hover for someone still fetching the sound. */
+    private static final int PATIENCE = 20 * 20;
     private static final int FLIGHT = 50;
     private static final int PER_TICK = 100;
     private static final org.bukkit.Sound[] INSTRUMENTS = {
@@ -29,6 +33,7 @@ final class Screen extends BukkitRunnable implements Saehae.Running {
     private final Location from;
     private final Film film;
     private final Sound sound;
+    private final BooleanSupplier soundReady;
     private final Runnable ended;
     private final Location corner;
     private final Vector right;
@@ -37,11 +42,13 @@ final class Screen extends BukkitRunnable implements Saehae.Running {
     private int tick;
     private int note;
     private int shown = -1;
+    private boolean playing;
     private long started;
 
-    Screen(Location from, Film film, String name, Runnable ended) {
+    Screen(Location from, Film film, String name, BooleanSupplier soundReady, Runnable ended) {
         this.from = from;
         this.film = film;
+        this.soundReady = soundReady;
         this.ended = ended;
         sound = Sound.sound(Key.key("saehae", name), Sound.Source.RECORD, 1, 1);
         lit = new boolean[film.width() * film.height()];
@@ -74,11 +81,12 @@ final class Screen extends BukkitRunnable implements Saehae.Running {
             }
         }
         int ready = rising + FLIGHT + 10;
-        if (tick == ready) {
+        if (!playing && tick >= ready && (soundReady.getAsBoolean() || tick >= ready + PATIENCE)) {
+            playing = true;
             started = System.nanoTime();
             if (film.notes().length == 0) audience().forEach(p -> p.playSound(sound, Sound.Emitter.self()));
         }
-        if (tick >= ready) show();
+        if (playing) show();
         tick++;
     }
 
@@ -111,7 +119,7 @@ final class Screen extends BukkitRunnable implements Saehae.Running {
     }
 
     private Collection<Player> audience() {
-        return from.getNearbyPlayers(160);
+        return from.getNearbyPlayers(RANGE);
     }
 
     @Override

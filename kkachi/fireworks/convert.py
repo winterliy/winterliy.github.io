@@ -61,4 +61,4 @@ with tempfile.TemporaryDirectory() as tmp:
         z.writestr("pack.mcmeta", json.dumps({"pack": {"description": f"saehae: {o.name}", "min_format": 97, "max_format": 97}}))
         z.writestr("assets/saehae/sounds.json", json.dumps({o.name: {"sounds": [{"name": f"saehae:{o.name}", "stream": True}]}}))
         z.write(ogg, f"assets/saehae/sounds/{o.name}.ogg")
-print(f"{pack}  ->  듣는 사람마다 리소스팩으로 켜세요")
+print(f"{pack}  ->  같은 폴더에 넣으면 접속자에게 자동으로 전송됩니다")

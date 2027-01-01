@@ -40,7 +40,7 @@ figcaption{color:#bcd9e5;font-size:15px;text-align:center}figure{margin:0 0 36px
 <div>
 <p>바라보는 쪽 하늘로 드론 121대가 떠올라 2027, 까치, 감을 차례로 그리고, 마지막에 불꽃으로 터집니다. 약 40초짜리 공연입니다.</p>
 <p>블록은 하나도 놓거나 부수지 않습니다. 드론은 공연이 끝나면 모두 사라집니다.</p>
-<a class="btn" href="saehae-1.1.0.jar" download>saehae-1.1.0.jar 내려받기</a>
+<a class="btn" href="saehae-1.2.0.jar" download>saehae-1.2.0.jar 내려받기</a>
 <p class="small">Paper 26.3과 Java 25가 필요합니다. <a href="https://github.com/winterliy/winterliy.github.io/tree/master/kkachi/fireworks/source">소스 코드 보기</a></p>
 </div>
 <div>
@@ -61,10 +61,10 @@ figcaption{color:#bcd9e5;font-size:15px;text-align:center}figure{margin:0 0 36px
 <ol>
 <li><a href="convert.py" download>convert.py</a>를 내려받고, Python 3와 ffmpeg를 설치합니다. 맥은 <code>brew install ffmpeg</code>, 윈도우는 <code>winget install ffmpeg</code>입니다.</li>
 <li>영상이 있는 폴더에서 <code>python3 convert.py 영상.mp4 myfilm</code>을 실행합니다.</li>
-<li><code>myfilm.saehae</code>를 서버의 <code>plugins/Saehae/shows</code> 폴더에 넣습니다. 서버를 다시 켤 필요는 없습니다.</li>
-<li>소리를 들을 사람은 각자 <code>myfilm-sound.zip</code>을 마인크래프트 리소스팩으로 켭니다.</li>
-<li><code>/saehae myfilm</code>을 입력합니다.</li>
+<li>만들어진 <code>myfilm.saehae</code>와 <code>myfilm-sound.zip</code>을 서버의 <code>plugins/Saehae/shows</code> 폴더에 넣습니다. 서버를 다시 켤 필요는 없습니다.</li>
+<li><code>/saehae myfilm</code>을 입력합니다. 소리는 근처에 있는 사람에게 자동으로 전송되고, 다 받으면 상영이 시작됩니다.</li>
 </ol>
+<p class="small">소리는 TCP 8127 포트로 보냅니다. 공유기 밖에서 접속하는 사람도 들으려면 마인크래프트 포트처럼 이 포트도 열어 주세요. 포트와 주소는 <code>plugins/Saehae/config.yml</code>에서 바꿉니다.</p>
 <p class="small">더 부드럽게 하려면 <code>--fps 20</code>, 흑백을 뒤집으려면 <code>--invert</code>를 붙입니다. 상영은 최대 15분, 드론은 최대 2,500대입니다.</p>
 </section>
 </main>
